@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hookframe — Ad & Thumbnail Packaging Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">HF</span>
+      <div>
+        <h1>Hookframe</h1>
+        <p class="subtitle">Ad &amp; Thumbnail Packaging Lab · v1 Prototype</p>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="segmented" role="group" aria-label="Format selector">
+        <button type="button" class="seg-btn active" data-format="16:9">16:9 YouTube</button>
+        <button type="button" class="seg-btn" data-format="4:5">4:5 Meta Ad</button>
+      </div>
+
+      <label class="toggle-pill" title="Simulate 168px mobile feed thumbnail scale">
+        <input type="checkbox" id="mobileScaleToggle" />
+        <span>168px Mobile Feed Check</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT PANEL: Brand & Input Controls -->
+    <aside class="panel panel-left">
+      <section class="control-group">
+        <label class="section-label">1. Subject / Product Photo</label>
+        <div class="upload-box" id="uploadBox">
+          <input type="file" id="imageInput" accept="image/*" hidden />
+          <p class="upload-title">Drop PNG/JPG or click to upload</p>
+          <p class="upload-hint">Transparent PNG works best (or use built-in demo subject)</p>
+        </div>
+        <button type="button" class="btn-secondary btn-sm" id="loadSampleBtn">Load Sample Coffee Can</button>
+      </section>
+
+      <section class="control-group">
+        <label class="section-label" for="hookInput">2. Hook Headline (3–5 words max)</label>
+        <input type="text" id="hookInput" value="STOP BUYING STALE COFFEE" maxlength="42" />
+        <div class="field-meta">
+          <span id="wordCountBadge" class="badge badge-ok">4 words · Optimal</span>
+          <span id="charCount">24/42</span>
+        </div>
+      </section>
+
+      <section class="control-group">
+        <label class="section-label" for="subBadgeInput">3. Proof / Callout Badge</label>
+        <input type="text" id="subBadgeInput" value="ROASTED 24H AGO" maxlength="24" />
+      </section>
+
+      <section class="control-group">
+        <label class="section-label">4. Brand Kit Lock</label>
+        <div class="color-grid">
+          <div class="color-field">
+            <span>Backdrop</span>
+            <div class="color-input-wrap">
+              <input type="color" id="bgColorInput" value="#2B1B17" />
+              <code id="bgHexLabel">#2B1B17</code>
+            </div>
+          </div>
+          <div class="color-field">
+            <span>Accent</span>
+            <div class="color-input-wrap">
+              <input type="color" id="accentColorInput" value="#D96236" />
+              <code id="accentHexLabel">#D96236</code>
+            </div>
+          </div>
+          <div class="color-field">
+            <span>Headline</span>
+            <div class="color-input-wrap">
+              <input type="color" id="textColorInput" value="#FAF6F0" />
+              <code id="textHexLabel">#FAF6F0</code>
+            </div>
+          </div>
+        </div>
+
+        <label class="sub-label" for="fontVibeSelect">Typography Vibe</label>
+        <select id="fontVibeSelect">
+          <option value="impact">High-Impact Condensed (YouTube / Bold Ad)</option>
+          <option value="editorial">Editorial Serif (Premium D2C)</option>
+          <option value="modern">Clean Geometric Sans (SaaS / Tech)</option>
+        </select>
+      </section>
+
+      <section class="control-group">
+        <label class="section-label" for="subjectScale">Subject Framing &amp; Position</label>
+        <div class="slider-row">
+          <span>Scale</span>
+          <input type="range" id="subjectScale" min="50" max="140" value="95" />
+          <span id="scaleVal">95%</span>
+        </div>
+        <div class="slider-row">
+          <span>Vertical</span>
+          <input type="range" id="subjectOffsetY" min="-80" max="80" value="0" />
+          <span id="offsetYVal">0px</span>
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER CANVAS: 4-Variant Psychological Matrix -->
+    <section class="canvas-stage">
+      <div class="stage-header">
+        <div>
+          <h2>4-Angle CTR Matrix</h2>
+          <p id="stageHint">Click any variant to export a crisp PNG for user testing or Meta/YouTube upload.</p>
+        </div>
+        <span class="pill-note" id="formatReadout">1280 × 720 (16:9)</span>
+      </div>
+
+      <div class="variants-grid" id="variantsGrid">
+        <article class="variant-card">
+          <div class="variant-top">
+            <span class="variant-tag">Variant A · Curiosity Gap</span>
+            <button type="button" class="btn-export" data-canvas="canvasA">Export PNG</button>
+          </div>
+          <div class="canvas-shell">
+            <canvas id="canvasA" width="1280" height="720"></canvas>
+          </div>
+        </article>
+
+        <article class="variant-card">
+          <div class="variant-top">
+            <span class="variant-tag">Variant B · Authority &amp; Proof</span>
+            <button type="button" class="btn-export" data-canvas="canvasB">Export PNG</button>
+          </div>
+          <div class="canvas-shell">
+            <canvas id="canvasB" width="1280" height="720"></canvas>
+          </div>
+        </article>
+
+        <article class="variant-card">
+          <div class="variant-top">
+            <span class="variant-tag">Variant C · Split Contrast</span>
+            <button type="button" class="btn-export" data-canvas="canvasC">Export PNG</button>
+          </div>
+          <div class="canvas-shell">
+            <canvas id="canvasC" width="1280" height="720"></canvas>
+          </div>
+        </article>
+
+        <article class="variant-card">
+          <div class="variant-top">
+            <span class="variant-tag">Variant D · Depth Layer Hero</span>
+            <button type="button" class="btn-export" data-canvas="canvasD">Export PNG</button>
+          </div>
+          <div class="canvas-shell">
+            <canvas id="canvasD" width="1280" height="720"></canvas>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: Live Packaging Audit -->
+    <aside class="panel panel-right">
+      <section class="audit-card">
+        <span class="section-label">Live Packaging Audit</span>
+        <div class="score-ring">
+          <span id="overallScore">92</span>
+          <small>/ 100 CTR Readiness</small>
+        </div>
+
+        <ul class="audit-list" id="auditList">
+          <li class="audit-item pass">
+            <strong>WCAG Contrast:</strong> <span id="contrastReadout">11.4:1 (AAA)</span>
+          </li>
+          <li class="audit-item pass">
+            <strong>Hook Punchiness:</strong> <span id="hookAuditReadout">4 words — scannable in 0.3s</span>
+          </li>
+          <li class="audit-item pass">
+            <strong>Mobile Feed Legibility:</strong> <span id="mobileAuditReadout">Clear at 168px width</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="audit-card tip-box">
+        <span class="section-label">User Interview Prompt</span>
+        <p>Toggle <strong>168px Mobile Feed Check</strong> on the top bar while screen-sharing with a founder or creator, and ask:</p>
+        <blockquote>"Which of these 4 would make you stop scrolling on your phone, and why?"</blockquote>
+      </section>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
